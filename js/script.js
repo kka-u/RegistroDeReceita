@@ -4,33 +4,68 @@ function main(){
     
     let tipo = document.getElementById('tipo');
     tipo.addEventListener('change', criar_option);
-    let formulario = getElementById('gestao');
+    let formulario = document.getElementById('gestao');
     formulario.addEventListener('submit', validar_formulario)
 }
 
 function criar_option(){
     let tipo = document.getElementById('tipo').value;
     let select = document.getElementById('categoria');
+    let divCategoria = document.querySelector('.divCategoria');
+    
     const opcoes_receita = ['Mesada', 'Salário', 'Trabalho extra', 'Presente', 'Outros'];
     const opcoes_despesa = ['Alimentação', 'Transporte', 'Moradia', 'Saúde', 'Educação', 'Lazer', 'Outros'];
 
+    
+
+    if(tipo === ''){
+        divCategoria.style.display = 'none';
+        return;
+    }
+
+    divCategoria.style.display = 'block';
+
     select.innerHTML = '<option value="" > Selecione uma categoria...</option>'
-    if (tipo === 'receita') {
-        select.innerHTML = '';
-        for (let i = 0; i < opcoes_receita.length; i++) {
-            let option = document.createElement('option');
-            option.value = opcoes_receita[i];
-            option.text = opcoes_receita[i];
-            select.appendChild(option);
-        }
+
+    let opcoes = [];
+
+    if (tipo === 'receita'){
+        opcoes = opcoes_receita;
     }
-    else if (tipo === 'despesa') {
-        select.innerHTML = '';
-        for (let i = 0; i < opcoes_despesa.length; i++) {
-            let option = document.createElement('option');
-            option.value = opcoes_despesa[i];
-            option.text = opcoes_despesa[i];
-            select.appendChild(option);
-        }
+    else if (tipo === 'despesa'){
+        opcoes = opcoes_despesa;
     }
+
+    for(let i = 1; i < opcoes.length; i++){
+        let option = document.createElement('option');
+        option.value = opcoes[i];
+        option.text = opcoes[i];
+        select.appendChild(option);
+    }
+}
+
+function validar_formulario(evento){
+
+    evento.preventDefault();
+
+    let desc = document.getElementById('descricao').value.trim();
+    let valor = document.getElementById('valor').value;
+    let data = document.getElementById('data').value;
+
+    if (desc === ''){
+        window.alert('descrição vazia')
+        evento.preventDefault();
+        return;
+    }
+    if (valor <= 0){
+        window.alert('valor abaixo de zero')
+        evento.preventDefault();
+        return;
+    }
+    if (data === ''){
+        window.alert('data vazia')
+        evento.preventDefault();
+        return;
+    }
+
 }
